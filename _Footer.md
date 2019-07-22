@@ -7,8 +7,8 @@ PDB2MovieWeb Is a web service designed to take user-submitted files and paramete
 * MariaDB 5.5.56 or greater
 * PHP 5.4.16 or greater
 * Access to Processing server:
-1. 1.php-ssh2 PECL Library
-1. 1.Server with Torque job scheduler
+1. 1. php-ssh2 PECL Library
+1. 1. Server with Torque job scheduler
 * OR Same Webserver
 * PDB2Movie[]
 
