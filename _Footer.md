@@ -26,7 +26,7 @@ If you  are installing PDB2Movie on the same server as the web application, ther
 ### The configuration file
 1. cd into the location of PDB2MovieWeb and perform the comman "cp config-template.conf config.conf".
 1. fill in the required fields, the main sections to fill out are:
-   2. Local server details, this is used for self referential information and to share the information with the external processing server.
+   1. Local server details, this is used for self referential information and to share the information with the external processing server.
    1. Remote server details, details where to look for the files and information to connect to the remote server. 
    1. SSH information, details the location of the ssh public and private keys to use for the remote connection
    1. SQL information, details the information needed to connect to the SQL database
