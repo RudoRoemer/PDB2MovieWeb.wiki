@@ -40,9 +40,11 @@ The configuration file comes with comments that detail further the information r
 The web front-end is written in HTML/CSS/JavaScript. I have used Bootstrap 4 for a CSS framework[] to handle liquid layout design and fundemental assets of the website. 
 The JavaScript Jquery library to handle dynamic object manipulation, minor animations and ajax HTTP requests.
 The HTTP requests sent from the website are formatted through a form data object. The code to bind it is:
+
 `$.each(params, function(key, value) {`
     `fData.append(key, value);`
   `})`
+
 where params is a JSON list containing tuples of a named key and a value. If additional data is to be added to the HTTP Requests, the params value is set at the end of the function check(), where all values go through the first round of sanitising and error checking on the front-end. 
 In terms of responses, all responses come in three items categorised as "status", "title" "text". Status will be either "success" of "failure", title will be the first item of text which typically will be added to a title attribute in the DOM. "text" will be the second item of text, which will go below the title. An exemption of this is when getting a response from the removal of a processing request, as this only uses the title asset to write "This has been removed.", the item "text" is still present in the response, but is an empty string.
 
