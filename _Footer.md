@@ -71,15 +71,16 @@ The other files are PHP classes. These are FileChecker, PDBChecker, PythonChecke
 ### Bash Scripts
 These files are located within ./script/web/. The bash scripts typically handle the interactions after the processing request has been given to the processing server. These files are mailer and updateFinishedTask
 * mailer handles all the emails sent to the user. This script interacts with a directory adjecent to it called email-texts/. This directory contains text files that contain the bulk of the written word used in the email. Each text file is titled within the type of email it uses. There are four emailing scenarios: 
-* * submitted.txt, where the request is first sent by the user.
-* * processing.txt, where the queued request has began processing.
-* * complete.txt, when the request has finished processing and a download link is required by the user to get their contents off of the web server.
-* * removed.txt, when a request is deleted, an email clarifying the last action is sent to the user via email.
-
-The arguments that the mailer takes are the recipient email, the subject of the email, the name of the txt file to be used, the download link, "NULL" if it is not the complete.txt, and then the rest of the arguments are all of the parameters sent by the user to relay back to them so they understand which request in question the email refers to. These requests are printed out in the order they are arranged in when submitting the bash command. Check the outputted email or the script itself to see what order these parameters are in if you wish to add additional values or 	call this script in a different context.
+  * submitted.txt, where the request is first sent by the user.
+  * processing.txt, where the queued request has began processing.
+  * complete.txt, when the request has finished processing and a download link is required by the user to get their contents off of the web server.
+  * removed.txt, when a request is deleted, an email clarifying the last action is sent to the user via email.
+  
+  The arguments that the mailer takes are the recipient email, the subject of the email, the name of the txt file to be used, the download link, "NULL" if it is not the complete.txt, and then the rest of the arguments are all of the parameters sent by the user to relay back to them so they understand which request in question the email refers to. These requests are printed out in the order they are arranged in when submitting the bash command. Check the outputted email or the script itself to see what order these parameters are in if you wish to add additional values or 	call this script in a different context.
 
 * updateFinishTask takes the the information about the request in question and changed the complete attribute from a 0 to a 1. This marks it in the database as complete which is used when formatting the query section of the web app and during pre-queries before submission when the user is submitting another request.
-* The other bash script is GarbageCollection. Once a day every file in the download folder is viewed, if the date of the last modified timestamp is more than seven days old, the file is removed. This ensures that the space on the server should not be exceed and that the user has a seven day window.
+
+The other bash script is GarbageCollection. Once a day every file in the download folder is viewed, if the date of the last modified timestamp is more than seven days old, the file is removed. This ensures that the space on the server should not be exceed and that the user has a seven day window.
 
 ## Processing Server-side
 
